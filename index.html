@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TRY OUT UAS BAHASA INDONESIA KELAS 6 SD</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #1e5a8a 0%, #0d3b5e 100%);
+            padding: 10px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #f9fafc;
+            border-radius: 25px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 15px 20px 25px;
+            transition: all 0.2s;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #2196f3 100%);
+            background-size: 200% 200%;
+            animation: gradientBg 8s ease infinite;
+            color: white;
+            padding: 20px 15px;
+            border-radius: 20px 20px 20px 20px;
+            text-align: center;
+            margin: -15px -20px 20px -20px;
+            box-shadow: 0 8px 20px rgba(13, 71, 161, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></svg>');
+            background-size: 80px 80px;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .timer-container {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer.warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            animation: pulse 1s infinite;
+        }
+
+        .timer.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .start-screen, .quiz-screen, .result-screen, .review-screen {
+            display: none;
+        }
+
+        .start-screen.active, .quiz-screen.active, .result-screen.active, .review-screen.active {
+            display: block;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .start-screen h2 {
+            color: #1e5a8a;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .start-screen p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .student-info {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .student-info input:focus {
+            outline: none;
+            border-color: #1976d2;
+        }
+
+        .student-info label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.35);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.45);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #2196f3 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1976d2, #1565c0);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-review, .btn-restart {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-review {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-review:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #757575, #616161);
+            color: white;
+            box-shadow: 0 5px 15px rgba(117, 117, 117, 0.3);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(117, 117, 117, 0.4);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #1976d2, #1565c0);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.4);
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #1976d2, #1565c0);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 25px 0 20px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.3);
+        }
+
+        .question-box {
+            background: linear-gradient(145deg, #ffffff, #f5f7fa);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #1976d2;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .reading-text {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .reading-text h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .reading-text p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: #1976d2;
+            background: #f0f7ff;
+            transform: translateX(3px);
+        }
+
+        .option.selected {
+            border-color: #1976d2;
+            background: #e3f2fd;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 13px;
+            color: #555;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: #1976d2;
+            color: white;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f5f7fa, #e8ecf1);
+            margin: 0 auto 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 8px solid #1976d2;
+        }
+
+        .score-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1976d2;
+        }
+
+        .score-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .result-message {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e5a8a;
+        }
+
+        .stat-value.correct {
+            color: #4caf50;
+        }
+
+        .stat-value.wrong {
+            color: #f44336;
+        }
+
+        .time-up-message {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            animation: pulse 1s infinite;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .stat-value.total {
+            color: #1976d2;
+        }
+
+        .review-screen {
+            padding: 15px;
+        }
+
+        .review-screen h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #e0e0e0;
+        }
+
+        .review-item.correct {
+            border-left-color: #4caf50;
+        }
+
+        .review-item.wrong {
+            border-left-color: #f44336;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-number {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .review-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .review-status.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .review-status.wrong {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .review-question {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .review-answer {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .review-answer .label {
+            font-weight: 600;
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .review-answer .value {
+            color: #333;
+        }
+
+        .review-answer .value.correct {
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .review-answer .value.wrong {
+            color: #f44336;
+        }
+
+        .review-correct-answer {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .review-correct-answer .label {
+            font-weight: 600;
+            color: #4caf50;
+            margin-right: 10px;
+        }
+
+        .review-correct-answer .value {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px 15px 20px;
+            }
+
+            .header h1 {
+                font-size: 16px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .timer {
+                font-size: 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .stat-item {
+                padding: 12px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .score-number {
+                font-size: 36px;
+            }
+
+            .question-item {
+                padding: 15px;
+            }
+
+            .question-text {
+                font-size: 14px;
+            }
+
+            .option-text {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                padding: 10px 15px 20px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                margin: -10px -15px 15px -15px;
+                padding: 15px 10px;
+            }
+            
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .header p {
+                font-size: 12px;
+            }
+            
+            .timer {
+                font-size: 20px;
+            }
+            
+            .question-box {
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 14px;
+            }
+            
+            .option {
+                padding: 12px;
+                font-size: 13px;
+            }
+            
+            .option-letter {
+                min-width: 25px;
+                height: 25px;
+                font-size: 12px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TRY OUT UAS BAHASA INDONESIA KELAS 6 SD</h1>
+            <p>Ujian Online dengan Timer 55 Menit</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen active" id="startScreen">
+            <div class="student-info">
+                <label for="studentName">Nama Siswa:</label>
+                <input type="text" id="studentName" placeholder="Masukkan nama kamu..." required>
+            </div>
+            <h2>Selamat Datang!</h2>
+            <p>Ujian ini terdiri dari:<br>
+            • 40 Soal Pilihan Ganda<br>
+            <strong>Waktu: 55 Menit</strong><br>
+            Setelah selesai, Anda dapat melihat review soal dan jawaban yang benar!<br>
+            Kerjakan dengan sungguh-sungguh ya!</p>
+            <button class="btn-start" onclick="startExam()">Mulai Ujian</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="timer-container" id="timerContainer">
+                <div>Sisa Waktu</div>
+                <div class="timer" id="timer">55:00</div>
+            </div>
+            
+            <div id="timeUpMessage" style="display: none;" class="time-up-message">
+                ⏰ Waktu Habis! Ujian telah berakhir.
+            </div>
+
+            <div class="section-title">PILIHAN GANDA</div>
+            <div id="questionsContainer"></div>
+
+            <button class="btn-submit" id="btnSubmit" onclick="submitExam()">Selesai & Kirim Jawaban</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-box">
+                <h2>Hasil Ujian</h2>
+                <div class="score-circle">
+                    <div class="score-value" id="scoreValue">0</div>
+                    <div class="score-label">dari 100</div>
+                </div>
+                <div class="result-message" id="resultMessage"></div>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value correct" id="correctCount">0</div>
+                        <div class="stat-label">Benar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value wrong" id="wrongCount">0</div>
+                        <div class="stat-label">Salah</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value total" id="totalCount">40</div>
+                        <div class="stat-label">Total Soal</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-review" onclick="showReview()">Review Soal</button>
+                    <button class="btn-restart" onclick="restartExam()">Ulangi Ujian</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div class="review-screen" id="reviewScreen">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">Review Soal dan Jawaban</h2>
+            <div id="reviewList"></div>
+            <div style="text-align: center;">
+                <button class="btn-back" onclick="backToResult()">Kembali ke Hasil</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timer;
+        let timeLeft = 55 * 60; // 55 minutes in seconds
+        let examEnded = false;
+
+        const questions = [
+            {
+                no: 1,
+                question: "Ide pokok paragraf ketiga pada teks 'Kebakaran Hutan' adalah ....",
+                options: [
+                    "Sebagai makhluk hidup yang memiliki akal, alangkah baiknya kita berpartisipasi dalam melestarikan hutan.",
+                    "Dimulai dari membuang puntung rokok di tempat sampah dan mematikan api unggun sebelum meninggalkan hutan.",
+                    "Hutan merupakan sumber daya alam yang harus kita jaga.",
+                    "Kebakaran hutan dapat disebabkan oleh ulah manusia dan alam."
+                ],
+                answer: 2
+            },
+            {
+                no: 2,
+                question: "Ide pendukung paragraf pertama pada teks 'Kebakaran Hutan' adalah ....",
+                options: [
+                    "Kebakaran hutan adalah kondisi saat hutan dilanda api dalam intensitas yang besar, sehingga mengakibatkan kerusakan sebagian atau keseluruhan hasil hutan.",
+                    "Kebakaran hutan juga berdampak terhadap pencemaran udara di sekitar rumah penduduk.",
+                    "Kebakaran hutan dapat disebabkan oleh ulah manusia dan alam.",
+                    "Daun atau ranting pohon yang bergesekan dapat menimbulkan api yang menyebar dengan luas."
+                ],
+                answer: 1
+            },
+            {
+                no: 3,
+                question: "Teknik yang sering digunakan untuk mengumpulkan informasi atau data dari seseorang atau kelompok orang disebut dengan...",
+                options: ["wawancara", "diskusi", "mind mapping", "brainstorming"],
+                answer: 0
+            },
+            {
+                no: 4,
+                question: "Cerita catatan perjalanan tentang 'Perjalanan menuju pos 2 ini cukup menyenangkan...' menjelaskan catatan perjalanan mengenai ....",
+                options: ["pendakian gunung", "camping di gunung", "kemah alam", "study tour"],
+                answer: 0
+            },
+            {
+                no: 5,
+                question: "Di bawah ini yang merupakan kalimat fakta adalah ....",
+                options: [
+                    "Makan malam hari bisa menyebabkan berat badan meningkat.",
+                    "Menjadi seorang pengusaha bukan hal yang mudah.",
+                    "Indonesia akan makmur jika utangnya tidak membengkak.",
+                    "Pembakaran bahan bakar fosil menghasilkan emisi gas karbondioksida."
+                ],
+                answer: 3
+            },
+            {
+                no: 6,
+                question: "Di bawah ini yang merupakan kalimat opini adalah ....",
+                options: [
+                    "Dalam tubuh landak terdapat duri yang dijadikan alat untuk mempertahankan dirinya dari serangan hewan lainnya.",
+                    "Ayam dan burung termasuk kategori binatang yang berkembang biak dengan cara bertelur.",
+                    "Negara Indonesia diapit oleh samudra Hindia dan Samudra Pasifik.",
+                    "Kandungan pada durian sering disebut menyebabkan kolesterol tinggi."
+                ],
+                answer: 3
+            },
+            {
+                no: 7,
+                question: "'Hari Sabtu kita akan mengadakan kunjungan ke pasar tradisional untuk mengamati proses jual beli.' Jelas Pak Guru. Kalimat langsung di atas, jika diubah menjadi kalimat tidak langsung menjadi ....",
+                options: [
+                    "Pak Guru menjelaskan agar pada hari Sabtu akan mengadakan kunjungan ke pasar tradisional untuk mengamati proses jual beli.",
+                    "Pak Guru menjelaskan supaya pada hari Sabtu akan mengadakan kunjungan ke pasar tradisional untuk mengamati proses jual beli.",
+                    "Pak Guru menjelaskan bahwa pada hari Sabtu akan mengadakan kunjungan ke pasar tradisional untuk mengamati proses jual beli.",
+                    "Pak Guru menjelaskan sebab pada hari Sabtu akan mengadakan kunjungan ke pasar tradisional untuk mengamati proses jual beli."
+                ],
+                answer: 2
+            },
+            {
+                no: 8,
+                question: "Pernyataan yang tidak sesuai dengan laporan pengamatan 'Pohon Kelapa' adalah ....",
+                options: [
+                    "Kelapa dapat hidup mulai dari dataran rendah seperti di dekat pantai sampai dengan dataran tinggi.",
+                    "Kelapa dapat hidup mulai dari dataran rendah seperti di dekat pantai sampai dengan dataran sedang seperti perbukitan.",
+                    "Buahnya tertutup sabut dan tempurung keras, dalamnya terdapat daging yang mengandung santan dan air.",
+                    "Buah kelapa dapat diolah menjadi minyak kelapa yang kaya akan manfaat."
+                ],
+                answer: 0
+            },
+            {
+                no: 9,
+                question: "Media publikasi yang menggabungkan tulisan, gambar, atau kombinasi keduanya untuk menyampaikan ide dan gagasan dengan maksud memberikan informasi kepada khalayak disebut dengan ...",
+                options: ["iklan", "peta pikiran", "poster", "mind mapping"],
+                answer: 2
+            },
+            {
+                no: 10,
+                question: "Dalam hidup bermasyarakat, kita harus peka terhadap keadaan di lingkungan sekitar kita. Sinonim dari kata 'peka' adalah ....",
+                options: ["abai", "acuh", "hirau", "tanggap"],
+                answer: 1
+            },
+            {
+                no: 11,
+                question: "Makna kata 'manfaat' pada teks 'Merawat Tanaman di Rumah' adalah ...",
+                options: ["kegunaan", "kelemahan", "ketertarikan", "kesenangan"],
+                answer: 0
+            },
+            {
+                no: 12,
+                question: "Pesan yang terkandung dalam teks 'Merawat Tanaman di Rumah' adalah ....",
+                options: [
+                    "Merawat tanaman di rumah memiliki banyak manfaat.",
+                    "Merawat tanaman dapat menggunakan media pot.",
+                    "Pupuk membuat tanaman menjadi subur.",
+                    "Tanaman harus disiram supaya subur."
+                ],
+                answer: 0
+            },
+            {
+                no: 13,
+                question: "Amanat yang terkandung dalam teks 'R.A. Kartini' adalah..",
+                options: [
+                    "Kita harus bisa menyaingi Kartini.",
+                    "Perempuan juga berhak mengenyam pendidikan tinggi.",
+                    "Sebagai perempuan, kita harus bisa menerbitkan sebuah buku.",
+                    "Laki-laki kedudukannya harus lebih tinggi daripada perempuan."
+                ],
+                answer: 1
+            },
+            {
+                no: 14,
+                question: "Kata yang tepat untuk memperbaiki penggunaan kata 'punya' dalam teks 'R.A. Kartini' adalah....",
+                options: ["Kudu", "Harus", "Manfaat", "Semestinya"],
+                answer: 1
+            },
+            {
+                no: 15,
+                question: "Orator dalam pidato 'Menjaga Kebersihan Lingkungan' adalah....",
+                options: ["Warga", "Ketua RT", "Orang tua", "Kepala sekolah"],
+                answer: 1
+            },
+            {
+                no: 16,
+                question: "Kata yang tepat untuk melengkapi teks pidato rumpang 'Menjaga Kebersihan Lingkungan' adalah....",
+                options: ["Warga", "Ketua RT", "Pemerintah", "Petugas kebersihan"],
+                answer: 3
+            },
+            {
+                no: 17,
+                question: "Dalam teks 'Menjaga Bumi', mengapa tong sampah perlu dibuka sebentar?",
+                options: [
+                    "Agar kompos tidak berair.",
+                    "Agar kompos tidak bau.",
+                    "Agar kompos tidak panas.",
+                    "Agar mudah terurai."
+                ],
+                answer: 2
+            },
+            {
+                no: 18,
+                question: "Siapa yang memenangkan sayembara dalam cerita 'Jagung untuk Raja'?",
+                options: ["Raja Khan.", "Petani kerajaan.", "Den.", "Hans."],
+                answer: 3
+            },
+            {
+                no: 19,
+                question: "Saat ulangan harian, temanmu mendapat nilai yang lebih bagus darimu. Apa yang akan kamu lakukan?",
+                options: [
+                    "Memberinya selamat karena ia berhasil mendapatkan nilai yang bagus.",
+                    "Merasa tersaingi.",
+                    "Merasa iri hati melihat keberhasilan teman lain mendapat nilai baik.",
+                    "Diam saja dan acuh tak acuh."
+                ],
+                answer: 0
+            },
+            {
+                no: 20,
+                question: "Persamaan kedua teks tentang setrika dan televisi adalah …",
+                options: ["cara kerja alatnya", "cara penggunaan alat", "kecanggihan teknologi", "sebagai alat komunikasi"],
+                answer: 2
+            },
+            {
+                no: 21,
+                question: "Berdasarkan paragraf tentang Jalan Gus Dur, jika kita akan membeli paku informasi tentang tokonya berada pada kalimat ke ....",
+                options: ["satu", "dua", "tiga", "empat"],
+                answer: 2
+            },
+            {
+                no: 22,
+                question: "Bagaimana cara menjaga agar tubuh sehat?",
+                options: [
+                    "Membuang sampah pada tempatnya, mengurangi penggunaan alat transportasi yang dapat mencemari udara.",
+                    "Mengonsumsi makanan yang bergizi, olahraga secara teratur, menjaga lingkungan tetap bersih dan sehat.",
+                    "Menjaga makanan yang sehat dan bergizi, sering-sering mengonsumsi vitamin supaya badan berstamina.",
+                    "Setiap hari berolahraga, mengonsumsi buah-buahan, jangan terlalu banyak mengonsumsi makanan berkabohidrat."
+                ],
+                answer: 1
+            },
+            {
+                no: 23,
+                question: "Pernyataan yang sesuai dengan isi teks iklan HP tersebut adalah ...",
+                options: [
+                    "HP yang disediakan adalah HP yang terbaru.",
+                    "HP ini hanya dijual di toko elektronik kami.",
+                    "Anda dapat menawar harga HP secara online.",
+                    "Toko kami melayani penjualan HP secara online."
+                ],
+                answer: 3
+            },
+            {
+                no: 24,
+                question: "Topik percakapan antara Hanun dan Nindi adalah...",
+                options: [
+                    "Kabar tentang Lia sakit.",
+                    "Penyakit yang diderita Lia.",
+                    "Rencana Hanun ke rumah Nindi.",
+                    "Rencana menjenguk Lia."
+                ],
+                answer: 3
+            },
+            {
+                no: 25,
+                question: "Kalimat penutup yang tepat untuk melengkapi teks pidato rumpang wisata ilmiah adalah ...",
+                options: [
+                    "Mohon maaf atas segala kekurangannya.",
+                    "Tujuan dari kegiatan ini adalah untuk meningkatkan pemahaman siswa.",
+                    "Kita ucapkan puji syukur ke Hadirat Tuhan YME.",
+                    "Acara ini diselenggarakan pada Hari Minggu 22 Januari 2026."
+                ],
+                answer: 0
+            },
+            {
+                no: 26,
+                question: "Susunan yang benar petunjuk membuat topeng adalah ....",
+                options: [
+                    "(4), (6), (2), (1), (3), (5)",
+                    "(4), (6), (2), (5), (1), (3)",
+                    "(4), (2), (1), (3), (6), (5)",
+                    "(4), (2), (5), (1), (6), (3)"
+                ],
+                answer: 1
+            },
+            {
+                no: 27,
+                question: "Kata yang tepat untuk melengkapi kalimat 'Saat musim penghujan, sampah yang dibuang ke selokan akan ... saluran dan dapat mengakibatkan banjir.' adalah",
+                options: ["tersumbat", "penyumbat", "tersumbatkan", "menyumbat"],
+                answer: 3
+            },
+            {
+                no: 28,
+                question: "Berdasarkan teks Pak Toni dan Pak Santo, waktu yang tepat untuk mengisi nomor (1) dan (3) adalah ....",
+                options: ["05.00 dan 06.00", "05.15 dan 06.00", "05.00 dan 05.15", "05.00 dan 06.15"],
+                answer: 0
+            },
+            {
+                no: 29,
+                question: "Urutan yang paling tepat penggunaan setrika listrik tersebut adalah ....",
+                options: [
+                    "(5) - (1) - (3) - (4) - (2)",
+                    "(2) - (4) - (1) - (3) - (5)",
+                    "(4) - (3) - (5) - (1) - (2)",
+                    "(1) - (2) - (3) - (4) - (5)"
+                ],
+                answer: 0
+            },
+            {
+                no: 30,
+                question: "Nilai moral positif dalam cerita tentang ulangan matematika adalah ...",
+                options: [
+                    "selalu jujur dalam setiap keadaan",
+                    "selalu belajar dan gigih berusaha",
+                    "yakin akan mampu menyelesaikan ulangan",
+                    "selalu menjadi yang terbaik di antara yang lain"
+                ],
+                answer: 0
+            },
+            {
+                no: 31,
+                question: "Apa watak tokoh utama dalam cerita 'Angsa Bertelur Emas'?",
+                options: ["berani", "sombong", "serakah", "pembangkang"],
+                answer: 2
+            },
+            {
+                no: 32,
+                question: "Apa peribahasa yang paling tepat untuk menggambarkan akhir cerita 'Angsa Bertelur Emas'?",
+                options: [
+                    "makan buah simalakama",
+                    "ada udang di balik batu",
+                    "seperti katak dalam tempurung",
+                    "nasi sudah menjadi bubur"
+                ],
+                answer: 3
+            },
+            {
+                no: 33,
+                question: "Apa majas larik pertama puisi 'Hatiku Selembar Daun'?",
+                options: ["Metafora", "Hiperbola", "Personifikasi", "Sarkasme"],
+                answer: 0
+            },
+            {
+                no: 34,
+                question: "Karakakter Lutung Kasarung seharusnya kita teladani karena dia rendah hati, setia, dan peduli. Pernyataan ini (Sesuai/Tidak Sesuai)?",
+                options: ["Sesuai", "Tidak Sesuai"],
+                answer: 0
+            },
+            {
+                no: 35,
+                question: "Apa konflik batin yang dialami oleh Purbasari dalam cerita 'Lutung Kasarung'?",
+                options: ["Difitnah.", "Kekecewaan.", "Keterpurukan.", "Pengkhianatan Keluarga."],
+                answer: 3
+            },
+            {
+                no: 36,
+                question: "Lila akhirnya berhasil membuat kue yang lezat dan sempurna. Pernyataan ini (Sesuai/Tidak Sesuai)?",
+                options: ["Sesuai", "Tidak Sesuai"],
+                answer: 0
+            },
+            {
+                no: 37,
+                question: "Apa amanat dari cerita 'Kue Kesabaran untuk Nenek'?",
+                options: [
+                    "Kita harus teliti sekalipun dalam hal kecil.",
+                    "Melakukan kesalahan adalah hal yang wajar.",
+                    "Kesabaran sangat diperlukan untuk sukses.",
+                    "Percaya diri yang berlebihan penyebab petaka."
+                ],
+                answer: 0
+            },
+            {
+                no: 38,
+                question: "Siapa yang akan membacakan teks pidato Hari Guru Nasional?",
+                options: ["Murid.", "Kepala Sekolah.", "Orang Tua Murid.", "Bapak dan Ibu Guru."],
+                answer: 0
+            },
+            {
+                no: 39,
+                question: "Balas jasa terbaik murid adalah melalui prestasi dan akhlak. Pernyataan ini (Sesuai/Tidak Sesuai)?",
+                options: ["Sesuai", "Tidak Sesuai"],
+                answer: 0
+            },
+            {
+                no: 40,
+                question: "Manakah bagian yang tidak sesuai pada laporan hasil pengamatan ekosistem laut?",
+                options: ["Nama Kegiatan.", "Objek Pengamatan.", "Lokasi Pengamatan.", "Waktu Pengamatan."],
+                answer: 0
+            }
+        ];
+
+        function startExam() {
+            const studentName = document.getElementById('studentName').value;
+            if (!studentName.trim()) {
+                alert('Silakan masukkan nama terlebih dahulu!');
+                return;
+            }
+
+            document.getElementById('startScreen').classList.remove('active');
+            document.getElementById('quizScreen').classList.add('active');
+
+            renderQuestions();
+            startTimer();
+        }
+
+        const readingTexts = {
+            1: {
+                title: "Kebakaran Hutan",
+                content: `<p>Kebakaran hutan adalah kondisi saat hutan dilanda api dalam intensitas yang besar, sehingga mengakibatkan kerusakan sebagian atau keseluruhan hasil hutan. Kebakaran hutan juga berdampak terhadap pencemaran udara di sekitar rumah penduduk.</p>
+                <p>Kebakaran hutan dapat disebabkan oleh ulah manusia dan alam. Ulah manusia yang dapat memicu terjadinya kebakaran hutan antara lain membuang puntung rokok sembarangan, membakar hutan secara sengaja, atau lupa mematikan api unggun. Selain itu, musim kemarau yang berkepanjangan turut menjadi faktor terjadinya bencana ini. Daun atau ranting pohon yang bergesekan dapat menimbulkan api yang menyebar dengan luas.</p>
+                <p>Hutan merupakan sumber daya alam yang harus kita jaga. Sebagai makhluk hidup yang memiliki akal, alangkah baiknya kita berpartisipasi dalam melestarikan hutan. Dimulai dari membuang puntung rokok di tempat sampah dan mematikan api unggun sebelum meninggalkan hutan.</p>`
+            },
+            20: {
+                title: "Teks Perbandingan: Setrika dan Televisi",
+                content: `<p><strong>Teks 1</strong></p>
+                <p>Setrika yang kita pakai saat ini jauh lebih canggih dan mudah digunakan. Selain dilengkapi dengan pengatur suhu, ada juga yang dilengkapi dengan wadah air. Ada juga setrika yang mengeluarkan uap panas. Jadi, kita tidak perlu meletakkan baju di atas papan setrika, namun digantung.</p>
+                <p><strong>Teks 2</strong></p>
+                <p>Televisi merupakan media telekomunikasi sebagai penerima siaran gambar bergerak beserta suara. Kata televisi berasal dari "tele" dan "visio". Televisi diartikan sebagai alat komunikasi jarak jauh yang menggunakan media visual. Penemuan televisi sebagai penemuan besar yang mampu mengubah peradaban dunia.</p>`
+            },
+            21: {
+                title: "Paragraf Deskripsi: Jalan Gus Dur",
+                content: `<p>Di Jalan Gus Dur terdapat berbagai macam pertokoan. Ada toko Prambanan yang berjualan mebel. Toko Mulur yang berjualan bahan dan alat-alat bangunan. Top Cell berjualan handphone. Ada pula toko Busana yang menyediakan berbagai model baju.</p>`
+            },
+            22: {
+                title: "Paragraf Argumentatif: Kesehatan",
+                content: `<p>Kesehatan merupakan anugerah dari Tuhan yang tak ternilai harganya. Oleh karena itu kita sebaiknya berusaha untuk selalu menjaga dan memelihara kesehatan tubuh kita. Tubuh yang sehat dapat kita peroleh dengan cara mengonsumsi makanan bergizi, olahraga teratur, serta menjaga lingkungan agar tetap bersih dan sehat.</p>`
+            },
+            23: {
+                title: "Teks Iklan: HP Online",
+                content: `<p>Pada era globalisasi semua orang menginginkan produk HP yang berkualitas dan menggunakan teknologi canggih pastinya. Di toko elektronik online ini contohnya, di sini kami menyediakan dan menjual berbagai macam tipe HP. HP yang kami jual memiliki fitur-fitur canggih yang banyak manfaatnya untuk masa kini.</p>
+                <p>Dengan berbagai macam pilihan HP, Anda jangan bingung untuk memilihnya. Oleh karena itu anda jangan canggung untuk sekedar mencari informasi HP yang kami tawarkan ini, anda bisa langsung komen saja nanti anda tunggu balasan dari kami.</p>`
+            },
+            24: {
+                title: "Teks Percakapan: Hanun dan Nindi",
+                content: `<p>Hanun: "Nin, kamu sudah mendengar kabar kalau Lia sakit?"</p>
+                <p>Nindi: "Belum, memangnya Lia sakit apa Nun?"</p>
+                <p>Hanun: "Katanya sakit tipes. Kita jenguk Lia yuk, Nin!"</p>
+                <p>Nindi: "Ayo, kamu kerumahku ya, Nun!"</p>
+                <p>Hanun: "Iya, nanti pulang sekolah aku ke rumahmu."</p>`
+            },
+            25: {
+                title: "Teks Pidato Rumpang",
+                content: `<p>Dalam sambutan ini, saya mengajak rekan-rekan untuk mengikuti kegiatan wisata ilmiah ini dengan baik. Mudah-mudahan ilmu yang kita peroleh dapat dimanfaatkan di kemudian hari.</p>
+                <p>Demikian sambutan dari saya selaku perwakilan siswa Kelas VI.</p>
+                <p>Atas perhatian Bapak, Ibu, serta rekan-rekan, saya ucapkan terima kasih.</p>`
+            },
+            26: {
+                title: "Petunjuk Membuat Topeng",
+                content: `<p>(1) Warnailah topeng sehingga tampak menarik.</p>
+                <p>(2) Buatlah dua lubang pada bagian mata.</p>
+                <p>(3) Topeng siap digunakan.</p>
+                <p>(4) Buatlah sketsa wajah pada selembar karton.</p>
+                <p>(5) Lubangi sisi kiri dan kanan topeng, lalu pasanglah tali.</p>
+                <p>(6) Guntinglah sketsa wajah yang sudah dibuat.</p>`
+            },
+            27: {
+                title: "Kalimat Rumpang: Sampah",
+                content: `<p>Saat musim penghujan, sampah yang dibuang ke selokan akan ... saluran dan dapat mengakibatkan banjir.</p>`
+            },
+            28: {
+                title: "Teks Informasi: Pak Toni dan Pak Santo",
+                content: `<p>Pak Toni adalah seorang pedagang di Pasar Legi. Dia selalu berangkat ke pasar pukul 05.00 WIB. Waktu yang ditempuh Pak Toni setiap hari adalah 1 jam perjalanan dari rumah menuju pasar. Setiap hari Pak Toni melewati rumah pedagang lainnya yang bernama Pak Santo 15 menit setelah perjalanan dari rumahnya tepatnya pukul ...(1)WIB. Mereka kemudian berangkat bersama ke pasar. Dari data di atas dapat dibuat tabel sebagai berikut.</p>
+                <p><strong>Nama | Berangkat | Tiba</strong></p>
+                <p>Pak Toni | 05.00 | (3)</p>
+                <p>Pak Santo | (2) | (4)</p>`
+            },
+            29: {
+                title: "Urutan Penggunaan Setrika Listrik",
+                content: `<p>(1) Putar tombol pengatur panas sesuai jenis kain.</p>
+                <p>(2) Setelah digunakan, letakan setrika pada tatakan agar tidak terjadi bahaya terbakar.</p>
+                <p>(3) Rapikan baju yang telah kering.</p>
+                <p>(4) Gosok setrika pada bagian baju yang kusut perlahan-lahan.</p>
+                <p>(5) Tancapkan steker pada lubang listrik.</p>`
+            },
+            4: {
+                title: "Catatan Perjalanan",
+                content: `<p>Perjalanan menuju pos 2 ini cukup menyenangkan karena kabut yang sudah pergi sehingga pemandangan yang disajikan cukup memanjakan mata. Hamparan lampu di bawah sana dan langit yang penuh bintang membuat perjalanan tidak terlalu melelahkan. Di situ kami mulai bertemu dengan para pendaki lain yang sedang beristirahat diantara rimbunnya pohon pinus. 30 - 45 menit kami habiskan untuk sampai di pos 2. Pos 2 adalah perbatasan antara perkebunan warga dan hutan gunung Prau. Setelah cukup beristirahat dan minum untuk sekedar membasahi tenggorokan yang sudah kering, maka perjalanan kami lanjutkan. Dari pos 2 menuju pos 3 berupa vegetasi alam berupa akar-akar dari pepohonan di kanan kiri jalan. Mulai dari sini pendakian mulai terasa berat, di samping karena semakin malam juga kabut perlahan mulai datang kembali dan semakin banyak pendaki juga kami temui dari yang sekedar yang berhenti sampai pendaki yang salah jalan pun kami temui.</p>`
+            },
+            8: {
+                title: "Laporan Hasil Pengamatan: Pohon Kelapa",
+                content: `<p><strong>LEMBAR PENGAMATAN</strong></p>
+                <p><strong>Objek Pengamatan:</strong> Pohon Kelapa</p>
+                <p><strong>Tempat Pengamatan:</strong> Kebun Pak Hardi</p>
+                <p><strong>Hari, Tanggal:</strong> 18 November 2024</p>
+                <p><strong>Waktu:</strong> Pukul 09.30</p>
+                <p><strong>Catatan selama pengamatan:</strong></p>
+                <p>Pohon kelapa (Cocos nucifera) atau disebut juga pohon nyiur termasuk salah satu tumbuhan palem yang hidup di daerah beriklim tropis yang memiliki batang tinggi menjulang. Kelapa dapat hidup mulai dari dataran rendah seperti di dekat pantai sampai dengan dataran sedang seperti perbukitan. Pohon kelapa bisa memiliki batang dengan tinggi lebih dari 4 meter. Semua bagian kelapa dapat digunakan untuk mencukupi kebutuhan manusia. Hal inilah yang menjadi alasan kelapa banyak dibudidayakan.</p>
+                <p>Buah kelapa tertutup serabut dan tempurung kelapa yang keras. Daging kelapa yang sudah tua mengandung santan. Buahnya tertutup sabut dan tempurung keras, dalamnya terdapat daging yang mengandung santan dan air. Bagian-bagian dari tumbuhan ini adalah buah kelapa, batang, pelepah, dan akar. Buah kelapa terdiri dari kulit luar, sabut, tempurung, kulit daging, daging buah, air kelapa, dan lembaga. Pohon kelapa atau pohon nyiur banyak terdapat di bagian tepi pantai.</p>
+                <p>Berdasarkan penelitian yang telah dilakukan, air kelapa memiliki banyak manfaat. Salah satunya dapat digunakan sebagai obat penetral racun, dapat melancarkan aliran darah dan bermanfaat untuk menjaga imun tubuh. Selain itu, buah kelapa dapat diolah menjadi minyak kelapa yang kaya akan manfaat. Batang pohonnya sangat bermanfaat untuk konstruksi bangunan. Sementara daunnya bisa digunakan untuk pembuatan atap rumah, membuat pembungkus ketupat, dan lain-lain.</p>`
+            },
+            11: {
+                title: "Merawat Tanaman di Rumah",
+                content: `<p>Beberapa jenis tanaman dapat memperindah rumah dan menjadikan udara di sekitar terasa sejuk. Kita dapat merawat tanaman menggunakan media pot. Tanaman dapat tumbuh subur, jika diberi pupuk dan disirami. Salah satu tanaman yang sering dirawat di rumah adalah tanaman lidah mertua. Lidah mertua memiliki banyak <em>manfaat</em>, salah satunya menurunkan alergi dan pilek yang disebabkan oleh debu dan jamur.</p>`
+            },
+            13: {
+                title: "R.A. Kartini",
+                content: `<p>R.A. Kartini memiliki nama lengkap Raden Ayu Adipati Kartini Djojo Adhiningrat. Kartini lahir di Jepara, 21 April 1879. Kartini Merupakan pahlawan wanita yang memperjuangkan kesetaraan antara laki-laki dan perempuan. Perempuan juga mesti berpendidikan tinggi sama dengan laki-laki. Saat itu, Kartini punya keinginan yang kuat untuk melanjutkan pendidikan lebih tinggi. Namun, perempuan Jawa saat itu dilarang untuk melanjutkan pendidikan lebih tinggi. Kondisi tersebut dituangkan oleh Kartini dalam karyanya yang berjudul Habis Gelap Terbitlah Terang dan Surat-Surat Puteri Jawa.</p>`
+            },
+            15: {
+                title: "Pidato: Menjaga Kebersihan Lingkungan",
+                content: `<p>Hadirin yang saya banggakan. Menjaga kebersihan lingkungan merupakan kewajiban seluruh masyarakat, meskipun ada ...... yang bertugas membersihkan lingkungan warga. Cara menjaga kebersihan lingkungan adalah dengan membuang atau mendaur ulang barang yang sudah tidak terpakai. Mendaur ulang sampah dapat mengurangi pemanasan global. Lingkungan yang bersih dan sehat membuat kita makin betah di lingkungan rumah.</p>`
+            },
+            17: {
+                title: "Menjaga Bumi",
+                content: `<p>Beni dan Wawan tengah bermain di halaman belakang. Ayah membawa tempat sampah bertuliskan "sampah organik". Wawan dan Beni mendekati Ayah.</p>
+                <p>"Ayo bantu Ayah potong-potong sampahnya!" ajak Ayah.</p>
+                <p>Ayah, Beni, dan Wawan memotong sampah menjadi bagian-bagian kecil agar mudah terurai. Kemudian sampah yang telah dipotong dimasukkan ke dalam tong yang telah disiapkan. Tidak lupa Ayah menambahkan sedikit air dan menutup tong dengan rapat.</p>
+                <p>"Tolong buka tong nomor 3 ya Ben!" pinta Ayah.</p>
+                <p>"Tidak mau," tolak Beni.</p>
+                <p>"Itu sudah lebih dari tujuh hari. Komposnya sudah jadi. Tidak bau lagi seperti kemarin," jelas Ayah sambil tersenyum.</p>
+                <p>"Kemarin bau karena belum jadi Yah?" Tanya Wawan.</p>
+                <p>"Iya. Kemarin hanya dibuka sebentar agar udara dalam tong tidak terlalu panas."</p>
+                <p>Setelah itu Ayah mengeluarkan pupuk dari dalam tong. Dibantu Beni dan Wawan, Ayah memberikan pupuk kompos ke tanaman yang ada di belakang rumah agar tanam menjadi subur.</p>`
+            },
+            18: {
+                title: "Jagung untuk Raja",
+                content: `<p>Suatu hari, Raja Khan dari kerajaan Batule bersedih. Benih jagung manis kerajaan dengan kualitas terbaik dicuri burung saat petani kerajaan sedang menanamnya. Petani kerajaan memberikan usulan pada Raja Khan agar melakukan sayembara.</p>
+                <p>Den dan Hans ikut sayembara tersebut. Kebun jagung Den lebih luas dibanding kebun jagung Hans. Den selalu mengejek Hans karena hasil panennya lebih sedikit. Meskipun diejek, tetapi, Hans tidak pernah membalas Den.</p>
+                <p>"Hans, kau yakin akan mengikuti sayembara ini? Kau akan kalah denganku. Aku yakin benih jagungku yang akan menang," ejek Den.</p>
+                <p>"Tidak apa-apa aku kalah, yang penting aku berani mencoba. Aku pergi dulu ya, Den. Aku ingin memberi benih jagung terbaik untuk Raja."</p>
+                <p>Den sangat yakin jagungnya yang terpilih. Tetapi, raja memilih jagung milik Hans. Raja membeli ladang Hans dan memintanya bekerja di sana dengan bayaran besar.</p>
+                <p>"Yang Mulia, bisakah kau membeli ladang Den? Saya ingin berbagi kebahagiaan dengannya. Biar dia menanam benih dari ladang saya."</p>
+                <p>Raja tampak berpikir.</p>
+                <p>"Baiklah, aku setuju."</p>
+                <p>Hans berterima kasih pada Raja Khan dan berpamitan. Sampai di luar, Den langsung memeluk Hans.</p>
+                <p>"Terima kasih, Hans. Kau baik sekali. Maafkan aku yang selalu mengejekmu."</p>
+                <p>"Kau sudah kumaafkan. Sekarang, kita berteman, ya? Mari kita pulang!"</p>
+                <p>Den dan Hans pun pulang. Sejak saat itu, mereka menjadi teman baik.</p>`
+            },
+            30: {
+                title: "Cerita: Ulangan Matematika",
+                content: `<p>Hari ini sedang ulangan matematika. Ia mengerjakan soal ulangan dengan tenang. Meskipun ada soal yang tidak bisa, ia berusaha mengerjakan soal apa adanya dan tetap jujur. Ia tidak mau menyontek pekerjaan temannya.</p>`
+            },
+            31: {
+                title: "Angsa Bertelur Emas",
+                content: `<p>Suatu hari, seorang petani membawa seekor angsa pulang ke rumahnya. Esoknya, angsa itu mengeluarkan telur emas.</p>
+                <p>"Angsa ajaib," kata petani. Ia segera membawa telur emas itu ke pedagang emas di pasar untuk mengetahui apakah telur itu benar-benar emas.</p>
+                <p>"Ini emas murni," kata pedagang emas. Pedagang membeli emas itu dengan uang yang banyak.</p>
+                <p>Sejak saat itu, angsa setiap hari mengeluarkan telur emas. Kini, petani telah memiliki selusin telur emas. Tapi, ia masih belum puas.</p>
+                <p>"Aku akan kaya raya. Tapi, aku ingin angsa mengeluarkan lebih dari satu telur emas setiap hari agar aku cepat kaya," kata petani.</p>
+                <p>Setelah angsa mengeluarkan telur emas yang banyak dalam sehari, petani masih belum puas juga.</p>
+                <p>"Angsa itu mengeluarkan banyak telur emas. Aku tidak akan menunggu besok. Aku ingin cepat kaya. Aku akan menyembelih angsa itu dan mengambil seluruh emas dalam tubuhnya," pikir petani.</p>
+                <p>Petani menyembelih angsa, tapi ia sangat kaget. Ia tidak menemukan satu telur emas pun dalam tubuh angsa. Kini, ia hanya bisa menyesal.</p>`
+            },
+            33: {
+                title: "Puisi: Hatiku Selembar Daun",
+                content: `<p>Hatiku selembar daun<br>
+                Melayang jatuh di rumput<br>
+                Nanti dulu<br>
+                Biarkan aku sejenak terbaring di sini<br>
+                Ada yang masih ingin kupandang<br>
+                Yang selama ini senantiasa luput<br>
+                Sesaat adalah abadi<br>
+                Sebelum kausapu tamanmu setiap pagi</p>
+                <p><strong>Karya:</strong> Sapardi Djoko Damono</p>`
+            },
+            34: {
+                title: "Lutung Kasarung",
+                content: `<p>Suatu hari, di Kerajaan Pasundan, hiduplah seorang raja bernama Prabu Tapa Agung yang memiliki dua putri. Sang kakak, bernama Purbararang, sementara sang adik, bernama Purbasari. Saat sang Raja memutuskan Purbasari sebagai penerus tahta, Purbararang menjadi sangat dengki. Dengan bantuan ilmu sihir, ia mengutuk kulit Purbasari penuh bintik-bintik hitam. Purbararang lalu memfitnah adiknya dan berhasil mengasingkan Purbasari ke hutan belantara.</p>
+                <p>Di dalam hutan, Purbasari yang bersedih ditemani oleh seekor lutung yang setia. Lutung itu, yang bernama Lutung Kasarung, sebenarnya adalah seorang pangeran dari kahyangan yang sedang menjalani tapa. Untuk menghibur Purbasari, Lutung Kasarung secara ajaib menciptakan sebuah telaga kecil dengan air yang jernih dan wangi. Ketika Purbasari mandi di telaga itu, sebuah keajaiban terjadi. Kutukan yang menghitamkan kulitnya pun lenyap, dan kecantikannya kembali seperti semula.</p>
+                <p>Melihat adiknya telah sembuh, Purbararang marah. Ia mengajukan dua syarat untuk menentukan siapa yang berhak atas tahta. Pertama, adu panjang rambut. Ternyata, rambut Purbasari lebih panjang. Kedua, adu ketampanan calon suami. Saat itu, Purbasari hanya bisa menunjukkan Lutung Kasarung. Purbararang dan tunangannya pun menertawakannya.</p>
+                <p>Namun, di depan semua orang, Lutung Kasarung tiba-tiba berubah wujud menjadi seorang pangeran yang sangat tampan, jauh lebih tampan dari tunangan Purbararang. Purbararang akhirnya mengakui kekalahannya. Dengan hati yang mulia, Purbasari memaafkan kakaknya. Akhirnya, Purbasari dinobatkan menjadi Ratu Pasundan yang adil dan bijaksana, memerintah bersama pangeran yang selama ini setia menemaninya dalam wujud yang sederhana.</p>`
+            },
+            36: {
+                title: "Kue Kesabaran untuk Nenek",
+                content: `<p>Lila ingin membuat kue cokelat untuk ulang tahun Nenek. Dengan semangat, ia mencampur tepung, gula, dan cocoa powder. Namun, karena terlalu bersemangat, ia lupa membaca resep dengan teliti.</p>
+                <p>Saat Nenek mencoba kuenya, dia berkata, "Enak, Sayang, tapi kok agak hambar?" Lila sedih.</p>
+                <p>Ibu menunjukkannya kesalahan di resep: Lila lupa memasukkan garam dalam adonan kue.</p>
+                <p>"Garam dalam kue manis itu penting, Nak," kata Ibu. "Fungsinya untuk menguatkan rasa manis. Hal kecil seperti ini harus kita perhatikan."</p>
+                <p>Nenek menghiburnya, "Kue ini istimewa karena penuh niat baik. Namanya 'Kue Kesabaran'."</p>
+                <p>Keesokan harinya, Lila mencoba lagi. Kali ini ia membaca resep dengan sangat teliti dan mengukur semua bahan dengan hati-hati. Hasilnya kue yang lezat dan sempurna!</p>
+                <p>Lila belajar bahwa ketelitian dalam hal kecil sangat penting untuk hasil yang terbaik.</p>`
+            },
+            38: {
+                title: "Pidato Hari Guru Nasional",
+                content: `<p>Assalamu'alaikum Warahmatullahi Wabarakatuh,</p>
+                <p>Yang terhormat Bapak/Ibu Kepala Sekolah,</p>
+                <p>Yang saya hormati Bapak dan Ibu Guru,</p>
+                <p>Serta teman-teman yang saya sayangi.</p>
+                <p>Puji syukur kita panjatkan ke hadirat Tuhan Yang Maha Esa, atas karunia-Nya kita dapat berkumpul merayakan Hari Guru Nasional.</p>
+                <p>Pada hari yang spesial ini, atas nama semua siswa, saya ingin menyampaikan terima kasih yang sebesar-besarnya kepada Bapak dan Ibu Guru.</p>
+                <p>Terima kasih atas kesabaran yang tak pernah habis dalam mengajari kami membaca, menulis, dan berhitung. Terima kasih untuk semua ilmu pengetahuan dan nasihat baik yang diberikan setiap hari. Bapak dan Ibu Guru adalah pahlawan sejati yang membimbing langkah kami menuju masa depan.</p>
+                <p>Kami berjanji akan membalas jasa-jasa Bapak dan Ibu dengan cara rajin belajar, disiplin, dan berperilaku sopan. Kami akan berusaha menjadi pribadi yang berguna dan membanggakan.</p>
+                <p>Selamat Hari Guru Nasional! Semoga Bapak dan Ibu Guru selalu diberikan kesehatan, kebahagiaan, dan panjang umur. Terima kasih atas segala dedikasi dan kasih sayang.</p>
+                <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>`
+            },
+            39: {
+                title: "Laporan Hasil Pengamatan: Ekosistem Laut",
+                content: `<p><strong>Nama kegiatan:</strong> Mengamati Ekosistem Laut</p>
+                <p><strong>Lokasi pengamatan:</strong> Kota Manado</p>
+                <p><strong>Waktu pengamatan:</strong> 20 Juli 2022</p>
+                <p><strong>Objek pengamatan:</strong> Terumbu Karang dan Biota laut</p>
+                <p>Taman Nasional Bunaken memiliki banyak biota laut, salah satunya terumbu karang. Terumbu karang ini hidup di perairan dengan suhu tertentu, sekitar lima puluh meter di bawah permukaan laut, dan di perairan yang jernih dan tidak tercemar serta terkena matahari langsung.</p>
+                <p>Selain terumbu karang, di Taman Nasional Bunaken juga terdapat biota laut lainnya. Seperti ikan kuda gusumi, oci putih, lolosi ekor kuning, dan goropa.</p>
+                <p><strong>Sumber:</strong> ruangguru.com</p>`
+            }
+        };
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const questionsWithText = [1, 4, 8, 11, 13, 15, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 36, 38, 39];
+
+            questions.forEach((q, index) => {
+                // Add reading text before specific questions
+                if (questionsWithText.includes(q.no) && readingTexts[q.no]) {
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'reading-text';
+                    textDiv.innerHTML = `
+                        <h3>${readingTexts[q.no].title}</h3>
+                        ${readingTexts[q.no].content}
+                    `;
+                    container.appendChild(textDiv);
+                }
+
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-box';
+                questionDiv.innerHTML = `
+                    <span class="question-number">Soal ${q.no}</span>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                                <span class="option-letter">${String.fromCharCode(65 + optIndex)}</span>
+                                <span>${option}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            window.userAnswers = window.userAnswers || {};
+            window.userAnswers[`mcq-${questionIndex}`] = optionIndex;
+
+            // Update UI
+            const questionBox = document.querySelectorAll('.question-box')[questionIndex];
+            const options = questionBox.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    handleTimeUp();
+                } else if (timeLeft <= 60) {
+                    document.getElementById('timerContainer').classList.add('danger');
+                } else if (timeLeft <= 300) {
+                    document.getElementById('timerContainer').classList.add('warning');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function handleTimeUp() {
+            clearInterval(timer);
+            examEnded = true;
+            document.getElementById('timeUpMessage').style.display = 'block';
+            
+            // Disable all options
+            document.querySelectorAll('.option-item').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                opt.style.opacity = '0.6';
+            });
+
+            // Auto submit after showing message
+            setTimeout(() => {
+                submitExam();
+            }, 3000);
+        }
+
+        function submitExam() {
+            if (examEnded && timeLeft > 0) return;
+            
+            // Check if all questions are answered
+            let answeredCount = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const userAnswer = window.userAnswers ? window.userAnswers[`mcq-${i}`] : undefined;
+                if (userAnswer !== undefined) {
+                    answeredCount++;
+                }
+            }
+            
+            // Validate all questions are answered
+            if (answeredCount < questions.length && timeLeft > 0) {
+                alert(`⚠️ Wajib mengisi semua soal sebelum mengirim jawaban!\n\nSoal yang dijawab: ${answeredCount}/${questions.length}\n\nSilakan lengkapi semua jawaban terlebih dahulu.`);
+                return;
+            }
+            
+            clearInterval(timer);
+            examEnded = true;
+            
+            // Calculate score
+            let correctCount = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                const userAnswer = window.userAnswers ? window.userAnswers[`mcq-${i}`] : undefined;
+                if (userAnswer !== undefined && userAnswer === questions[i].answer) {
+                    correctCount++;
+                }
+            }
+            
+            const score = Math.round((correctCount / questions.length) * 100);
+            
+            // Show results
+            showResults(correctCount, questions.length - correctCount, score);
+        }
+
+        function showResults(correct, wrong, score) {
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+            
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            
+            let message = '';
+            if (score >= 90) {
+                message = '🌟 Sangat Baik! Pertahankan prestasimu!';
+            } else if (score >= 75) {
+                message = '👍 Baik! Terus belajar lebih giat lagi!';
+            } else if (score >= 60) {
+                message = '📚 Cukup! Perlu lebih banyak belajar!';
+            } else if (correct === 0) {
+                message = '⚠️ Tidak ada jawaban yang dikirim. Silakan ulangi ujian.';
+            } else {
+                message = '💪 Kurang! Jangan menyerah, coba lagi!';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        function showReview() {
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('reviewScreen').classList.add('active');
+            
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const userAnswer = window.userAnswers ? window.userAnswers[`mcq-${index}`] : undefined;
+                const isCorrect = userAnswer === q.answer;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+                
+                reviewItem.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-number">Soal ${q.no}</span>
+                        <span class="review-status ${isCorrect ? 'correct' : 'wrong'}">
+                            ${isCorrect ? 'Benar' : 'Salah'}
+                        </span>
+                    </div>
+                    <div class="review-question">${q.question}</div>
+                    <div class="review-answer">
+                        <span class="label">Jawaban Anda:</span> 
+                        <span class="value ${isCorrect ? 'correct' : 'wrong'}">
+                            ${userAnswer !== undefined ? q.options[userAnswer] : 'Tidak dijawab'}
+                        </span>
+                    </div>
+                    ${!isCorrect ? `
+                        <div class="review-answer">
+                            <span class="label">Jawaban Benar:</span> 
+                            <span class="value correct">${q.options[q.answer]}</span>
+                        </div>
+                    ` : ''}
+                `;
+                
+                reviewList.appendChild(reviewItem);
+            });
+        }
+
+        function backToResult() {
+            document.getElementById('reviewScreen').classList.remove('active');
+            document.getElementById('resultScreen').classList.add('active');
+        }
+
+        function restartExam() {
+            // Reset all variables
+            timeLeft = 55 * 60;
+            examEnded = false;
+            window.userAnswers = {};
+            
+            // Clear timer classes
+            document.getElementById('timerContainer').classList.remove('warning', 'danger');
+            document.getElementById('timeUpMessage').style.display = 'none';
+            
+            // Reset timer display
+            updateTimerDisplay();
+            
+            // Reset screens
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('reviewScreen').classList.remove('active');
+            document.getElementById('quizScreen').classList.remove('active');
+            document.getElementById('startScreen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
